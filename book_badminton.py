@@ -2,6 +2,7 @@ import webbrowser
 import datetime
 import time
 import pyautogui
+import os
 # Select location: 178, 404
 # Select location option: 239, 596
 # Select indoor sports hall: 140, 567
@@ -19,9 +20,11 @@ import pyautogui
 
 
 
-def convertImg(link):
-    img = pyautogui.locateOnScreen(link)
+def convertImg(fileName):
     
+    path = os.path.join("img", fileName)
+
+    img = pyautogui.locateOnScreen(path)
     return (img[0]/2, img[1]/2, img[2]/2, img[3]/2)
 
 
@@ -99,12 +102,6 @@ def bookSlot():
     pyautogui.click(img)
 
 def main():
-    
-
-    
-
-    
-    
 
     while True:
         if datetime.datetime.now().hour == 23 and datetime.datetime.now().minute == 55:
@@ -112,7 +109,7 @@ def main():
             #wait for browser to load
             time.sleep(3.5)    
 
-            if (pyautogui.locateOnScreen("login.png") != None):
+            if (pyautogui.locateOnScreen("img/login.png") != None):
                 login()
 
             enterBooking()
